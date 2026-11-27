@@ -56,9 +56,9 @@ fi
 
 publish() { # dir
 	if [[ $DRY -eq 1 ]]; then
-		(cd "$1" && npm publish --dry-run "${OTP[@]}")
+		(cd "$1" && npm publish --dry-run ${OTP[@]+"${OTP[@]}"})
 	else
-		(cd "$1" && npm publish "${OTP[@]}")
+		(cd "$1" && npm publish ${OTP[@]+"${OTP[@]}"})
 	fi
 }
 
