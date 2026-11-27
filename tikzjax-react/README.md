@@ -5,14 +5,6 @@ a WebAssembly worker, results are cached in IndexedDB, and diagrams follow your 
 
 ## Install
 
-The packages are published to GitHub Packages. Add this to your project's `.npmrc` (GitHub Packages needs a token with
-`read:packages`, even for public packages):
-
-```ini
-@fabsch225:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
-```
-
 ```sh
 npm install @fabsch225/tikzjax-react
 ```
