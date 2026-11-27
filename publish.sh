@@ -10,8 +10,11 @@
 #             react = only @fabsch225/tikzjax-react
 #   --no-push   commit and tag locally, but don't push
 #   --dry-run   build and run `npm publish --dry-run`; no version bumps, commits or pushes
-#   --otp CODE  npm two-factor code. Without it, npm asks for 2FA itself (needs an interactive terminal).
-#               A code expires after ~30s, so for 'all' prefer the interactive prompt.
+#   --otp CODE  npm two-factor code (only for accounts that still have authenticator-app 2FA)
+#
+# Authentication: with passkey/security-key 2FA, npm prints an "Authenticate your account at: <url>" link at each
+# publish; open it and confirm in the browser (run this in a real terminal). Alternatively set a granular access
+# token with "bypass 2FA": npm config set //registry.npmjs.org/:_authToken=<token>
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -24,7 +27,7 @@ PUSH=1
 DRY=0
 OTP=()
 
-usage() { sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//'; }
 
 while [[ $# -gt 0 ]]; do
 	case "$1" in
