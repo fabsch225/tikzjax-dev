@@ -75,8 +75,8 @@ REACT_VERSION=""
 
 # ---------------------------------------------------------------------------------------------------------------------
 if [[ $TARGET == all || $TARGET == core ]]; then
-	step "Building @fabsch225/tikzjax"
-	(cd "$CORE" && npm install --no-audit --no-fund && npm run build)
+	step "Installing @fabsch225/tikzjax dependencies (npm publish runs the build)"
+	(cd "$CORE" && npm install --no-audit --no-fund)
 
 	CORE_VERSION="$(bump "$CORE")"
 	step "Publishing @fabsch225/tikzjax@$CORE_VERSION"
@@ -101,8 +101,8 @@ if [[ $TARGET == all || $TARGET == react ]]; then
 		done
 	fi
 
-	step "Building @fabsch225/tikzjax-react"
-	(cd "$REACT" && npm install --no-audit --no-fund && npm run typecheck && npm run build)
+	step "Type-checking @fabsch225/tikzjax-react (npm publish runs the build)"
+	(cd "$REACT" && npm install --no-audit --no-fund && npm run typecheck)
 
 	REACT_VERSION="$(bump "$REACT")"
 	step "Publishing @fabsch225/tikzjax-react@$REACT_VERSION"
