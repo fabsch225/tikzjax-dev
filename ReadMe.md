@@ -21,3 +21,17 @@ Here, everything is packed into one JS and one CSS file. To use the obsidian plu
 # Breaking Changes
 ### Obsidian Plugin
 The script tag was changed to `type="text/tikz-legacy"`. `type="text/tikz"` expects tex-package and tikz-packages and preamble as special properties of the script tag. I changed this in my obisidian-tikzjax fork already.
+
+# Dark Mode
+The web library now follows the page theme like the Obsidian plugin: black becomes `var(--tikzjax-foreground, currentColor)` and white becomes `var(--tikzjax-background, Canvas)`. See "Dark Mode" in `tikzjax/README.md`, and `tikzjax/public/dark.html` for a demo.
+
+# React
+`tikzjax-react` contains `@fabsch225/tikzjax-react`, a `<TikZ>` component and `useTikz` hook built on the `TikzJax.render` API. See `tikzjax-react/README.md`.
+
+# Publishing (GitHub Packages)
+Both packages are published to `https://npm.pkg.github.com`. You need a token with `write:packages` (`gh auth refresh -h github.com -s write:packages`).
+
+1. Build dvi2html (see above), then in `tikzjax`: bump the version, `npm publish` (runs the build first).
+2. In `tikzjax-react`: bump the version (and the `@fabsch225/tikzjax` range if needed), `npm install`, `npm publish`.
+
+To authenticate, put `//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}` in `~/.npmrc` and run `GITHUB_TOKEN=$(gh auth token) npm publish`.

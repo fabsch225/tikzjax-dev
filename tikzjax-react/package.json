@@ -1,0 +1,59 @@
+{
+	"name": "@fabsch225/tikzjax-react",
+	"version": "1.0.0",
+	"description": "React components for rendering TikZ diagrams in the browser with TikZJax, with dark mode support",
+	"license": "GPL-3.0-or-later",
+	"author": "Fabian Schuller",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/fabsch225/tikzjax-dev.git",
+		"directory": "tikzjax-react"
+	},
+	"keywords": [
+		"tikz",
+		"latex",
+		"tex",
+		"react",
+		"svg",
+		"tikzjax"
+	],
+	"type": "module",
+	"main": "./dist/index.cjs",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js",
+			"require": "./dist/index.cjs"
+		},
+		"./fonts.css": "./dist/fonts.css"
+	},
+	"sideEffects": [
+		"*.css"
+	],
+	"files": [
+		"dist",
+		"README.md"
+	],
+	"scripts": {
+		"build": "tsup && node scripts/copy-fonts.mjs",
+		"typecheck": "tsc --noEmit",
+		"prepublishOnly": "npm run build"
+	},
+	"publishConfig": {
+		"registry": "https://npm.pkg.github.com"
+	},
+	"peerDependencies": {
+		"react": ">=17"
+	},
+	"dependencies": {
+		"@fabsch225/tikzjax": "^1.1.0"
+	},
+	"devDependencies": {
+		"@types/react": "^19.0.0",
+		"react": "^19.0.0",
+		"tsup": "^8.3.0",
+		"typescript": "^5.7.0"
+	}
+}
